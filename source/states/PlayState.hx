@@ -382,6 +382,7 @@ class PlayState extends MusicBeatState
 
 		switch (curStage)
 		{
+			case 'cheater': var bg:BGSprite = new BGSprite('cheater', -600, -300, 0.9, 0.9); bg.setGraphicSize(Std.int(bg.width * 1.5)); bg.updateHitbox(); add(bg);
 			case 'stage': new states.stages.StageWeek1(); //Week 1
 			case 'spooky': new states.stages.Spooky(); //Week 2
 			case 'philly': new states.stages.Philly(); //Week 3
