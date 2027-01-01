@@ -1,31 +1,7 @@
-name: Build Linux
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
-
-jobs:
-  build-linux:
-    runs-on: ubuntu-22.04
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Linux dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libgl1-mesa-dev libglu1-mesa-dev g++ libasound2-dev libx11-dev libxext-dev libxi-dev libxrandr-dev libxinerama-dev libxcursor-dev libvlc-dev libvlccore-dev
-
-      - name: Setup Haxe
-        uses: krdlab/setup-haxe@v1
-        with:
-          haxe-version: '4.3.4'
-
       - name: Install Haxelibs
         run: |
           mkdir -p ~/haxelib && haxelib setup ~/haxelib
+          GH="https://github.com"
           haxelib install lime 8.1.2
           haxelib install openfl 9.3.3
           haxelib install flixel 5.6.1
@@ -33,18 +9,9 @@ jobs:
           haxelib install flixel-tools 1.5.1
           haxelib install flixel-ui 2.6.0
           haxelib install hscript 2.5.0
-          haxelib git hxcpp https://github.com
-          haxelib git flxanimate https://github.com 768740a56b26aa0c072720e0d1236b94afe68e3e
-          haxelib git linc_luajit https://github.com
-          haxelib git hxvlc https://github.com
-          haxelib git hxdiscord_rpc https://github.com
+          haxelib git hxcpp $GH/HaxeFoundation/hxcpp.git
+          haxelib git flxanimate $GH/Dot-Stuff/flxanimate.git 768740a56b26aa0c072720e0d1236b94afe68e3e
+          haxelib git linc_luajit $GH/superpowers04/linc_luajit.git
+          haxelib git hxvlc $GH/MAJigsaw77/hxvlc.git
+          haxelib git hxdiscord_rpc $GH/MAJigsaw77/hxdiscord_rpc.git
           haxelib run lime setup -y
-
-      - name: Compile Linux Build
-        run: haxelib run lime build linux -final
-
-      - name: Upload Linux Build Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PsychEngine-EK-64K-Linux
-          path: export/release/linux/bin/
